@@ -1,6 +1,6 @@
 class Guerreiro : Personagem
 {
-    public Guerreiro(string nome) : base(nome, 120)
+    public Guerreiro(string nome) : base(nome, 120, 30)
     {
     }
     

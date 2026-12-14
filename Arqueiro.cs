@@ -1,11 +1,11 @@
 class Arqueiro : Personagem
 {
-    public Arqueiro(string nome, int vida) : base(nome, 80)
+    public Arqueiro(string nome) : base(nome, 80, 30)
     {
     }
-    public void Atacar(Personagem alvo, int dano)
+    public override void Atacar(Inimigo alvo)
     {
-        alvo.Vida -= dano;
-        Console.WriteLine($"{Nome} atacou {alvo.Nome} com seu arco, causando {dano} de dano.");
+        alvo.Vida -= Dano;
+        Console.WriteLine($"{Nome} atacou {alvo.GetType().Name} com seu arco, causando {Dano} de dano.");
     }
 }

@@ -1,6 +1,6 @@
 class Mago : Personagem
 {
-    public Mago(string nome, int vida) : base(nome, 100)
+    public Mago(string nome) : base(nome, 100, 25)
     {
     }
     public void Atacar(Personagem alvo, int dano)

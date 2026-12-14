@@ -1,6 +1,6 @@
 class BatalhaService
 {
-    bool JogadorVencedor;
+    static bool JogadorVencedor;
     public static void IniciarBatalha(Personagem jogador, bool turnoJogador, bool JogadorVencedor, Inimigo inimigo, bool turnoInimigo, bool InimigoVencedor)
     {
         Console.WriteLine($"A batalha começou! {jogador.Nome} vs {inimigo.GetType().Name}");
@@ -30,14 +30,23 @@ class BatalhaService
                         turnoJogador = false;
                         break;
                 }
+                if (inimigo.Vida <= 0 ){
+                Console.WriteLine($"{inimigo.GetType().Name} foi derrotado!");
+                JogadorVencedor = true;
+                InimigoVencedor = false;
+                Console.WriteLine("VITÓRIA!");
+                break;
             }
+                else{
             turnoInimigo = true;
+                }
+            }
             while (turnoInimigo){
                 inimigo.Atacar(jogador);
                 Thread.Sleep(1000);
                 turnoInimigo = false;
             }
-            if (jogador.Vida <= 0 || inimigo.Vida <= 0)
+            if (jogador.Vida <= 0)
             {
                 Console.WriteLine($"{jogador.Nome} foi derrotado!");
                 JogadorVencedor = false;
@@ -46,7 +55,7 @@ class BatalhaService
                 break;
                 
             }
-            else if (inimigo.Vida <= 0 || jogador.Vida <= 0)
+            if (inimigo.Vida <= 0 )
             {
                 Console.WriteLine($"{inimigo.GetType().Name} foi derrotado!");
                 JogadorVencedor = true;
