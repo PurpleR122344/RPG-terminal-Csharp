@@ -7,6 +7,7 @@ class Personagem
     {
         Nome = nome;
         Vida = vida;
+        Dano = dano;
     }
     public virtual void Atacar(Inimigo alvo)
     {

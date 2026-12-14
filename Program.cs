@@ -26,6 +26,11 @@
         switch (treinamentoEscolhido){
             case "1":
                 Console.WriteLine("Voce escolheu o Treinamento Corpo a Corpo.");
+                Console.WriteLine("VoCê conhece o capitão e o resto dos recrutas.");
+                Thread.Sleep(3000);
+                Console.WriteLine("O treinamento foi intenso, você fez musculação e treinou com armas de curto alcance, como espadas.");
+                Thread.Sleep(3000);
+                Console.WriteLine("Agora, o período de treino acabou, e você foi chamado para sua primeira missão...");
                 var guerreiro = new Guerreiro(Nome);
                 JogoService.JogoGuerreiro(guerreiro);
                 break;

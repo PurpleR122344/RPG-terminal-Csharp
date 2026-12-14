@@ -1,7 +1,7 @@
 class BatalhaService
 {
-    static bool JogadorVencedor;
-    public static void IniciarBatalha(Personagem jogador, bool turnoJogador, bool JogadorVencedor, Inimigo inimigo, bool turnoInimigo, bool InimigoVencedor)
+    static bool JogadorVencedor = false;
+    public static void IniciarBatalha(Personagem jogador, bool turnoJogador, Inimigo inimigo, bool turnoInimigo)
     {
         Console.WriteLine($"A batalha começou! {jogador.Nome} vs {inimigo.GetType().Name}");
         while (jogador.Vida > 0 && inimigo.Vida > 0)
@@ -20,21 +20,17 @@ class BatalhaService
                 switch (acaoBatalhaJogador)
                 {
                     case "1":
-                        jogador.atacar(inimigo);
+                        jogador.Atacar(inimigo);
                         Thread.Sleep(1000);
                         turnoJogador = false;
                         break;
                     case "2":
-                        jogador.curar(10);
+                        jogador.Curar(10);
                         Thread.Sleep(1000);
                         turnoJogador = false;
                         break;
                 }
                 if (inimigo.Vida <= 0 ){
-                Console.WriteLine($"{inimigo.GetType().Name} foi derrotado!");
-                JogadorVencedor = true;
-                InimigoVencedor = false;
-                Console.WriteLine("VITÓRIA!");
                 break;
             }
                 else{
@@ -49,8 +45,6 @@ class BatalhaService
             if (jogador.Vida <= 0)
             {
                 Console.WriteLine($"{jogador.Nome} foi derrotado!");
-                JogadorVencedor = false;
-                InimigoVencedor = true;
                 Console.WriteLine("GAME OVER");
                 break;
                 
@@ -58,14 +52,13 @@ class BatalhaService
             if (inimigo.Vida <= 0 )
             {
                 Console.WriteLine($"{inimigo.GetType().Name} foi derrotado!");
-                JogadorVencedor = true;
-                InimigoVencedor = false;
                 Console.WriteLine("VITÓRIA!");
+                JogadorVencedor = true;
                 break;
             }
         }
     }
-    public bool BatalhaVencida()
+    public static bool BatalhaVencida()
     {
         if (JogadorVencedor)
         {
