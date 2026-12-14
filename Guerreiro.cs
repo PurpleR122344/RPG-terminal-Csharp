@@ -4,9 +4,9 @@ class Guerreiro : Personagem
     {
     }
     
-    public void Atacar(Personagem alvo, int dano)
+    public override void Atacar(Inimigo alvo)
     {
-        alvo.Vida -= dano;
-        Console.WriteLine($"{Nome} atacou {alvo.Nome} com sua espada, causando {dano} de dano.");
+        alvo.Vida -= Dano;
+        Console.WriteLine($"{Nome} atacou {alvo.GetType().Name} com sua espada, causando {Dano} de dano.");
     }
 }

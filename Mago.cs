@@ -3,9 +3,9 @@ class Mago : Personagem
     public Mago(string nome) : base(nome, 100, 25)
     {
     }
-    public void Atacar(Personagem alvo, int dano)
+    public override void Atacar(Inimigo alvo)
     {
-        alvo.Vida -= dano;
-        Console.WriteLine($"{Nome} atacou {alvo.Nome} com sua Magia, causando {dano} de dano.");
+        alvo.Vida -= Dano;
+        Console.WriteLine($"{Nome} atacou {alvo.GetType().Name} com sua Magia, causando {Dano} de dano.");
     }
 }
