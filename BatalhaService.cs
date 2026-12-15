@@ -1,4 +1,4 @@
-class BatalhaService
+public class BatalhaService
 {
     static bool JogadorVencedor = false;
     public static void IniciarBatalha(Personagem jogador, bool turnoJogador, Inimigo inimigo, bool turnoInimigo)

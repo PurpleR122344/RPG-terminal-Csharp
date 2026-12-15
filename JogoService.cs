@@ -1,4 +1,4 @@
-class JogoService
+public class JogoService
 {
     public static void JogoGuerreiro(Personagem guerreiro)
     {

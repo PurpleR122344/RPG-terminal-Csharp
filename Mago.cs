@@ -1,4 +1,4 @@
-class Mago : Personagem
+public class Mago : Personagem
 {
     public Mago(string nome) : base(nome, 100, 25)
     {

@@ -1,4 +1,4 @@
-class Personagem
+public class Personagem
 {
     public int Vida { get; set; }
     public int Dano { get; set; } = 25;

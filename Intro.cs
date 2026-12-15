@@ -1,4 +1,4 @@
-class Intro
+public class Intro
 {
     public void Introdução()
     {

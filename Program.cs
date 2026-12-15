@@ -1,4 +1,4 @@
-﻿class RpgTerminal
+﻿public class RpgTerminal
 {
     private int Vida { get; set; } = 100;
     private string Nome { get; set; } = "";
