@@ -4,26 +4,38 @@ public class Personagem
     public int Dano { get; set; }
     public string Nome { get; set; } = "";
     public int VidaMaxima { get; }
-    public Personagem(string nome, int vida, int dano)
+    public int Precisao {get; set;}
+    public int Esquiva {get; set;}
+    public Personagem(string nome, int vida, int dano, int precisao, int esquiva)
     {
         Nome = nome;
         Vida = vida;
         Dano = dano;
         VidaMaxima = vida;
+        Precisao = precisao;
+        Esquiva = esquiva;
     }
     public virtual void Atacar(Inimigo alvo)
     {
-        alvo.Vida -= Dano;
-        Console.WriteLine($"{Nome} atacou {alvo.GetType().Name} causando {Dano} de dano.");
+        var chanceDeAcerto = new Random();
+        if (chanceDeAcerto.Next(100) < Precisao)
+        {
+            alvo.Vida -= Dano;
+            Console.WriteLine($"{Nome} atacou {alvo.GetType().Name} causando {Dano} de dano.");
+        }
+        else
+        {
+            Console.WriteLine($"{Nome} errou o ataque contra {alvo.GetType().Name}.");
+        }
     }
     public void Curar(int quantidade)
     {
-        else if (Vida >= VidaMaxima)
+        if (Vida >= VidaMaxima)
         {
             Console.WriteLine($"{Nome} já está com a vida cheia.");
             return;
         }
-        if (Vida + quantidade > VidaMaxima)
+        else if (Vida + quantidade > VidaMaxima)
         {
             quantidade = VidaMaxima - Vida;
         }
