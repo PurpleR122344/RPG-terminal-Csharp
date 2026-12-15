@@ -1,6 +1,7 @@
 public class Inimigo{
     public int Vida;
     public int Dano;
+    
     public Inimigo(int vida, int dano){
         this.Vida = vida;
         this.Dano = dano;

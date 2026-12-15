@@ -1,4 +1,4 @@
 public class Goblin : Inimigo{
-    public Goblin() : base(50, 10){
+    public Goblin() : base(70, 25){
     }
 }
