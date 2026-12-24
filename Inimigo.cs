@@ -6,7 +6,13 @@ public class Inimigo{
         this.Vida = vida;
         this.Dano = dano;
     }
-    public void Atacar(Personagem alvo){
+    public virtual void Atacar(Personagem alvo){
+        var chanceDeAcerto = new Random();
+        if (chanceDeAcerto.Next(100) < alvo.Esquiva)
+        {
+            Console.WriteLine($"O inimigo errou o ataque contra {alvo.Nome}.");
+            return;
+        }
         alvo.Vida -= Dano;
         Console.WriteLine($"O inimigo atacou {alvo.Nome} causando {Dano} de dano.");
     }

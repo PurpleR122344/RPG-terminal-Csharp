@@ -1,8 +1,8 @@
-public class Intro
+public class IniciarJogo
 {
-    public void Introdução()
+    public static void Jogo()
     {
-        Console.WriteLine("Ola, Jogador! Bem-Vindo ao RPG do C#!");
+Console.WriteLine("Ola, Jogador! Bem-Vindo ao RPG do C#!");
         Thread.Sleep(1000);
         Console.WriteLine("Digite o nome do seu personagem:");
         string Nome = Console.ReadLine();
@@ -35,6 +35,5 @@ public class Intro
             default:
                 Console.WriteLine("Opcao invalida. Por favor, escolha 1, 2 ou 3.");
                 break;
-        }
-}
+        }    }
 }

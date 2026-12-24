@@ -6,7 +6,13 @@ public class Personagem
     public int VidaMaxima { get; }
     public int Precisao {get; set;}
     public int Esquiva {get; set;}
-    public Personagem(string nome, int vida, int dano, int precisao, int esquiva)
+    public int HabilidadeEspecial {get; set;}
+    public int CooldownEspeciais {get; set;}
+    public int CooldownMaximoEspeciais {get;}
+    public int Cura{get; set;}
+    public int CooldownCura{get; set;}
+    public int CooldownMaximoCuras{get;}
+    public Personagem(string nome, int vida, int dano, int precisao, int esquiva, int habilidadeEspecial, int cura)
     {
         Nome = nome;
         Vida = vida;
@@ -14,6 +20,33 @@ public class Personagem
         VidaMaxima = vida;
         Precisao = precisao;
         Esquiva = esquiva;
+        HabilidadeEspecial = habilidadeEspecial;
+        CooldownMaximoEspeciais = 2;
+        CooldownEspeciais = 0;
+        Cura = cura;
+        CooldownMaximoCuras = 2;
+        CooldownCura = 0;
+    }
+    public virtual bool AtaqueEspecial(Inimigo alvo)
+    {
+        if (CooldownEspeciais > 0)
+        {
+            Console.WriteLine($"{Nome} não pode usar sua habilidade expecial ainda, faltam {CooldownEspeciais} turnos para recarregar.");
+            return false;
+        }
+        CooldownEspeciais = CooldownMaximoEspeciais;
+        var chanceDeAcerto = new Random();
+        if (chanceDeAcerto.Next(100) < Precisao)
+        {
+            alvo.Vida -= HabilidadeEspecial;
+            Console.WriteLine($"{Nome} usou sua habilidade especial contra {alvo.GetType().Name}, causando {HabilidadeEspecial} de dano.");
+            return true;
+        }
+        else
+        {
+            Console.WriteLine($"{Nome} errou a habilidade especial contra {alvo.GetType().Name}.");
+            return true;
+        }
     }
     public virtual void Atacar(Inimigo alvo)
     {
@@ -28,23 +61,29 @@ public class Personagem
             Console.WriteLine($"{Nome} errou o ataque contra {alvo.GetType().Name}.");
         }
     }
-    public void Curar(int quantidade)
+    public bool Curar()
     {
-        if (Vida >= VidaMaxima)
+        int quantidadeCura = Cura;
+        if (CooldownCura > 0)
+        {
+            Console.WriteLine($"{Nome} não pode se curar ainda, faltam {CooldownCura} turnos para recarregar.");
+            return false;
+        }
+        else if (Vida >= VidaMaxima)
         {
             Console.WriteLine($"{Nome} já está com a vida cheia.");
-            return;
+            return false;
         }
-        else if (Vida + quantidade > VidaMaxima)
+        else if (Vida + quantidadeCura > VidaMaxima)
         {
-            quantidade = VidaMaxima - Vida;
+            quantidadeCura = VidaMaxima - Vida;
         }
         
-            Console.WriteLine($"{Nome} se curou em {quantidade} pontos de vida.");
-            Vida += quantidade;
+            Console.WriteLine($"{Nome} se curou em {quantidadeCura} pontos de vida.");
+            Vida += quantidadeCura;
+            CooldownCura = CooldownMaximoCuras;
+            return true;
         }
-        
-        
     }
 
 

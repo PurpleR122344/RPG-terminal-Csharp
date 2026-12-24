@@ -30,6 +30,33 @@ public class JogoService
             Thread.Sleep(3000);
             Goblin goblin2 = new Goblin();
             BatalhaService.IniciarBatalha(guerreiro, false, goblin2, false);
+            if (BatalhaService.BatalhaVencida())
+            {
+                Console.WriteLine("Você derrota o goblin, mas agora, há um esqueleto vindo!");
+                Thread.Sleep(3000);
+                Esqueleto esqueleto = new Esqueleto();
+                BatalhaService.IniciarBatalha(guerreiro, false, goblin, false);
+                if (BatalhaService.BatalhaVencida())
+                {
+                    Console.WriteLine("Você derrota este esqueleto. Pelo visto, o resto dos invasores foram neutralizados pelos outros soldados. ");
+                    Thread.Sleep(3000);
+                    Console.WriteLine("Você vai até o Capitão para informar sobre suas batalhas.");
+                    Thread.Sleep(3000);
+                    Console.WriteLine($"{guerreiro.Nome}: Capitão, estou bem e derrotei alguns inimigos, e você e os outros, estão bem? ");
+                    Thread.Sleep(3000);
+                    Console.WriteLine($"Capitão: Parabéns, {guerreiro.Nome}, estou bem sim, não posso dizer o mesmo de outros integrantes...");
+                    Thread.Sleep(3000);
+                    Console.WriteLine($"Capitão: Tiveram vários feridos. Isto está ficando cada vez mais difícil e perigoso. Acho que devemos mudar de planos.");
+                    Thread.Sleep(3000);
+                    Console.WriteLine($"Capitão: Vamos ter que ir para a guerra mais cedo! vamos enfrentar cara a cara nossos inimigos. Vamos acabar com isso!");
+                    
+                }
+                else
+                {
+                    Console.WriteLine("Você foi derrotado! Fim de jogo.");
+                }
+
+            }
         }
         else
         {
